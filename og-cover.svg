@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#060608"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#0e0f13" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="112" y="112" width="64" height="64" rx="16" fill="#090a0d" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <path d="M126 136V129A4 4 0 0 1 130 125H137" stroke="#d4b483" stroke-width="4" stroke-linecap="round"/>
+  <path d="M151 125H158A4 4 0 0 1 162 129V136" stroke="#d4b483" stroke-width="4" stroke-linecap="round"/>
+  <path d="M162 151V158A4 4 0 0 1 158 162H151" stroke="#d4b483" stroke-width="4" stroke-linecap="round"/>
+  <path d="M137 162H130A4 4 0 0 1 126 158V151" stroke="#d4b483" stroke-width="4" stroke-linecap="round"/>
+  <path d="M144 131L147.4 140.6L157 144L147.4 147.4L144 157L140.6 147.4L131 144L140.6 140.6L144 131Z" fill="#f5f3ef"/>
+  <text x="112" y="260" fill="#f5f3ef" font-family="Inter, Segoe UI, sans-serif" font-size="60" font-weight="600">HolyWeb</text>
+  <text x="112" y="330" fill="#a1a1aa" font-family="Inter, Segoe UI, sans-serif" font-size="32">Telegram, YouTube и ИИ-ассистент в одном окне</text>
+  <text x="112" y="490" fill="#d4b483" font-family="JetBrains Mono, monospace" font-size="22">Windows 10/11 · Split-режим · OpenRouter &amp; Gemini · OTA-патчи</text>
+</svg>

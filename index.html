@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HolyWeb — рабочий хаб для Telegram, YouTube и ИИ-чата на Windows</title>
+  <meta
+    name="description"
+    content="HolyWeb — быстрое десктопное приложение для Windows: Telegram, YouTube, почта и ИИ-ассистент в стиле Gemini с распознаванием скриншотов в одном окне. Split-режим, контроль ОЗУ и мгновенные OTA-обновления."
+  />
+  <meta
+    name="keywords"
+    content="HolyWeb, холивеб приложение, клиент для Telegram и YouTube, ИИ чат Windows, OpenRouter клиент, рабочее пространство Windows, split экран браузер"
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#060608" />
+  <link rel="canonical" href="https://holly-web.online/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Telegram / Discord preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content="HolyWeb" />
+  <meta property="og:url" content="https://holly-web.online/" />
+  <meta property="og:title" content="HolyWeb — Telegram, YouTube и ИИ-ассистент в одном окне" />
+  <meta
+    property="og:description"
+    content="Все сервисы, Split-режим, ИИ-чат с картинками и экономия памяти в лёгком приложении для Windows."
+  />
+  <meta property="og:image" content="https://holly-web.online/og-cover.svg" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HolyWeb — рабочий хаб для Windows" />
+  <meta
+    name="twitter:description"
+    content="Telegram, YouTube, почта и ИИ-чат с поддержкой OpenRouter и Gemini в одном окне."
+  />
+
+  <!-- Structured Data for Google Rich Results -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "HolyWeb",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "0.2.1",
+      "description": "Десктопное рабочее пространство для Windows, объединяющее Telegram, YouTube, почту, Split-режим и ИИ-чат с поддержкой OpenRouter, OpenAI и Gemini.",
+      "url": "https://holly-web.online/",
+      "downloadUrl": "https://api.holly-web.online/download/latest",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #060608;
+      --bg-elev: #0e0f13;
+      --bg-card: #121318;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f5f3ef;
+      --text-sec: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #d4b483;
+      --accent-soft: rgba(212, 180, 131, 0.14);
+      --accent-border: rgba(212, 180, 131, 0.34);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 6, 8, 0.85);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text-sec);
+      font-size: 13.5px;
+      transition: color 150ms ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #060608;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 150ms ease, transform 120ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 16.5px;
+      color: var(--text-sec);
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .btn-secondary {
+      height: 44px;
+      padding: 0 22px;
+      font-size: 14px;
+    }
+
+    .hero-meta {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive App Preview Window */
+    .preview-shell {
+      margin-top: 48px;
+      border-radius: 20px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .preview-titlebar {
+      height: 36px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border);
+      background: #090a0d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .traffic-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .traffic-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .preview-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 340px;
+    }
+
+    .preview-pane {
+      padding: 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #08090c;
+    }
+
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 12px;
+    }
+
+    .preview-url {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .preview-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .mini-card {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .mini-card-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mini-card-val {
+      margin-top: 6px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .ram-bar {
+      margin-top: 10px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .ram-seg-1 { width: 38%; background: var(--accent); border-radius: 999px; }
+    .ram-seg-2 { width: 24%; background: #60a5fa; border-radius: 999px; }
+    .ram-seg-3 { width: 14%; background: #34d399; border-radius: 999px; }
+
+    .preview-ai {
+      padding: 20px;
+      background: #0b0c10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ai-msg-user {
+      align-self: flex-end;
+      padding: 9px 14px;
+      border-radius: 16px 16px 4px 16px;
+      background: #1b1d24;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      max-width: 85%;
+    }
+
+    .ai-msg-bot {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-sec);
+      line-height: 1.55;
+    }
+
+    .ai-spark {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ai-pill-input {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ai-send-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--text);
+      color: #060608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Features Grid */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 180ms ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.6;
+    }
+
+    /* FAQ / Specs */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-card {
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .faq-card h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .faq-card p {
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+
+    /* Download CTA */
+    .cta-box {
+      padding: 40px;
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .cta-box p {
+      margin-top: 8px;
+      color: var(--text-sec);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-legal {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 26px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .plan-card.plan-featured {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(212, 180, 131, 0.08), var(--bg-elev) 45%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .plan-name {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+    }
+
+    .plan-desc {
+      font-size: 13px;
+      color: var(--text-sec);
+      margin-bottom: 18px;
+      min-height: 40px;
+    }
+
+    .plan-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .plan-price {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .plan-period-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .period-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .period-pill {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-sec);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .period-pill:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .period-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 0 0 22px;
+      padding: 0;
+      font-size: 13.5px;
+      color: var(--text-sec);
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .plan-cta {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .pricing-note {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-sec);
+    }
+
+    .pay-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pay-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Support */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .support-card {
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+
+    .support-card h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .support-card p {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      margin-bottom: 10px;
+    }
+
+    .support-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .support-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Order Modal */
+    .order-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+    }
+
+    .order-modal[hidden] {
+      display: none !important;
+    }
+
+    .order-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 26px;
+      border-radius: 22px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+    }
+
+    .order-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .order-head h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .order-close {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-sec);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .order-summary {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .order-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .order-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    .order-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .order-hint a {
+      color: var(--accent);
+    }
+
+    .order-status {
+      font-size: 13px;
+      color: var(--accent);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 860px) {
+      .nav { display: none; }
+      .preview-body { grid-template-columns: 1fr; }
+      .preview-pane { border-right: none; border-bottom: 1px solid var(--border); }
+      .features-grid, .faq-grid, .pricing-grid, .support-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell" id="siteShell">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9" stroke="#d4b483" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M15 4H17.5A2.5 2.5 0 0 1 20 6.5V9" stroke="#d4b483" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M20 15V17.5A2.5 2.5 0 0 1 17.5 20H15" stroke="#d4b483" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15" stroke="#d4b483" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M12 6.8L13.35 10.65L17.2 12L13.35 13.35L12 17.2L10.65 13.35L6.8 12L10.65 10.65L12 6.8Z" fill="#f5f3ef" />
+          </svg>
+        </span>
+        <span>HolyWeb</span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#support">Поддержка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <a
+        href="https://api.holly-web.online/download/latest"
+        class="btn-primary"
+      >
+        Скачать
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span class="mono">Windows 10 / 11 · v0.2.1 · Desktop Workspace</span>
+          </div>
+          <h1>Telegram, YouTube и ИИ-ассистент в одном окне</h1>
+          <p class="hero-sub">
+            Лёгкое рабочее пространство без лишних вкладок браузера. Два сервиса рядом в Split-режиме,
+            контроль оперативной памяти и встроенный чат с нейросетью, который видит скриншоты.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://api.holly-web.online/download/latest"
+              class="btn-primary"
+            >
+              Скачать для Windows (v0.2.1)
+            </a>
+            <a href="#pricing" class="btn-secondary">Тарифы и подписки</a>
+          </div>
+          <p class="hero-meta">Бесплатно · Быстрые UI-обновления по ~200 КБ · Без телеметрии</p>
+        </div>
+
+        <!-- Product Preview -->
+        <div class="preview-shell" aria-label="Макет интерфейса HolyWeb">
+          <div class="preview-titlebar">
+            <div class="traffic-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="mono">HolyWeb — Split + Ассистент</span>
+            <span>Ctrl+K</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-pane">
+              <div>
+                <div class="preview-topbar">
+                  <span>YouTube</span>
+                  <span class="preview-url mono">https://www.youtube.com</span>
+                </div>
+                <div class="preview-cards">
+                  <div class="mini-card">
+                    <div class="mini-card-label">Память процессов</div>
+                    <div class="mini-card-val mono">412 МБ</div>
+                    <div class="ram-bar">
+                      <span class="ram-seg-1"></span>
+                      <span class="ram-seg-2"></span>
+                      <span class="ram-seg-3"></span>
+                    </div>
+                  </div>
+                  <div class="mini-card">
+                    <div class="mini-card-label">Активные вкладки</div>
+                    <div class="mini-card-val mono">3 · спят 4</div>
+                    <div class="mini-card-label" style="margin-top: 8px;">Автосон через 10 мин</div>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 16px; font-size: 12px; color: var(--text-muted);">
+                Быстрое переключение в Split, мини-окно поверх всех окон и выгрузка фона в 1 клик.
+              </div>
+            </div>
+
+            <div class="preview-ai">
+              <div>
+                <div class="ai-msg-user">Разбери скриншот и подскажи ответ в Telegram</div>
+                <div class="ai-msg-bot">
+                  <span class="ai-spark" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                    </svg>
+                  </span>
+                  <span>
+                    Вижу контекст переписки и изображение. Готовый вариант ответа можно вставить в поле ввода Telegram одной кнопкой.
+                  </span>
+                </div>
+              </div>
+              <div class="ai-pill-input">
+                <span>Спросите или вставьте скриншот (Ctrl+V)…</span>
+                <span class="ai-send-dot">↑</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Возможности</div>
+          <h2>Всё нужное под рукой, ничего лишнего</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <line x1="12" y1="4" x2="12" y2="20" />
+              </svg>
+            </div>
+            <h3>Split-режим и мини-окно</h3>
+            <p>
+              Открывайте два сервиса рядом в одном окне (например, YouTube и Telegram) или выносите видео в компактное окно поверх всех программ.
+            </p>
+          </article>
+
+          <article class="feature-card" id="ai">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+              </svg>
+            </div>
+            <h3>Встроенный ИИ-ассистент (ULTRA)</h3>
+            <p>
+              Готовый доступ к современным моделям нейросетей прямо в приложении без покупки и настройки сторонних API-ключей. Поддержка скриншотов через Ctrl+V и контекста вкладок.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <h3>Контроль ОЗУ и быстрый старт</h3>
+            <p>
+              Неактивные сервисы автоматически выгружаются из памяти по таймеру, при этом Telegram остаётся в сети для мгновенных уведомлений.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+            </div>
+            <h3>Мгновенные OTA-обновления</h3>
+            <p>
+              Обновления интерфейса весят ~200 КБ и применяются за секунду без повторной установки полного инсталлятора.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Тарифы</div>
+          <h2>Выберите подходящий план HolyWeb</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <div class="plan-top">
+              <div class="plan-name">Free</div>
+              <span class="plan-badge">Базовый</span>
+            </div>
+            <p class="plan-desc">Базовое рабочее пространство для ежедневного использования на Windows.</p>
+            <div class="plan-price-row">
+              <span class="plan-price">0 ₽</span>
+              <span class="plan-period-label">бесплатно</span>
+            </div>
+            <ul class="plan-features">
+              <li>Основные сервисы в одном окне</li>
+              <li>Split-режим и мини-окно</li>
+              <li>Контроль ОЗУ и авто-выгрузка вкладок</li>
+              <li>Мгновенные OTA-обновления</li>
+            </ul>
+            <a href="https://api.holly-web.online/download/latest" class="btn-secondary plan-cta">Скачать бесплатно</a>
+          </article>
+
+          <article class="plan-card" data-plan="PRO">
+            <div class="plan-top">
+              <div class="plan-name">PRO</div>
+              <span class="plan-badge">Максимум удобства</span>
+            </div>
+            <p class="plan-desc">Расширенные возможности приложения, персонализация и синхронизация профиля.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" id="price-PRO">149 ₽</span>
+              <span class="plan-period-label" id="period-PRO">за 1 месяц</span>
+            </div>
+            <div class="period-pills" role="group" aria-label="Срок подписки PRO">
+              <button type="button" class="period-pill active" data-plan="PRO" data-period-id="pro_1m" data-price="149 ₽" data-label="за 1 месяц">1 мес — 149 ₽</button>
+              <button type="button" class="period-pill" data-plan="PRO" data-period-id="pro_3m" data-price="349 ₽" data-label="за 3 месяца">3 мес — 349 ₽</button>
+              <button type="button" class="period-pill" data-plan="PRO" data-period-id="pro_6m" data-price="549 ₽" data-label="за 6 месяцев">6 мес — 549 ₽</button>
+              <button type="button" class="period-pill" data-plan="PRO" data-period-id="pro_life" data-price="949 ₽" data-label="навсегда">Навсегда — 949 ₽</button>
+            </div>
+            <ul class="plan-features">
+              <li>Все функции бесплатной версии</li>
+              <li>Кастомные обои, темы и настройка позиции Dock</li>
+              <li>Приватный сетевой модуль внутри приложения</li>
+              <li>Синхронизация аккаунта и лицензии</li>
+              <li>Приоритетные обновления ПО</li>
+            </ul>
+            <button type="button" class="btn-secondary plan-cta open-order-btn" data-plan="PRO">Оформить PRO</button>
+          </article>
+
+          <article class="plan-card plan-featured" data-plan="ULTRA">
+            <div class="plan-top">
+              <div class="plan-name">ULTRA</div>
+              <span class="plan-badge">С нейросетью</span>
+            </div>
+            <p class="plan-desc">Все функции PRO плюс встроенный доступ к моделям нейросетей без своего API-ключа.</p>
+            <div class="plan-price-row">
+              <span class="plan-price" id="price-ULTRA">249 ₽</span>
+              <span class="plan-period-label" id="period-ULTRA">за 1 месяц</span>
+            </div>
+            <div class="period-pills" role="group" aria-label="Срок подписки ULTRA">
+              <button type="button" class="period-pill active" data-plan="ULTRA" data-period-id="ultra_1m" data-price="249 ₽" data-label="за 1 месяц">1 мес — 249 ₽</button>
+              <button type="button" class="period-pill" data-plan="ULTRA" data-period-id="ultra_6m" data-price="749 ₽" data-label="за 6 месяцев">6 мес — 749 ₽</button>
+              <button type="button" class="period-pill" data-plan="ULTRA" data-period-id="ultra_life" data-price="1 049 ₽" data-label="навсегда">Навсегда — 1 049 ₽</button>
+            </div>
+            <ul class="plan-features">
+              <li>Все возможности тарифа PRO</li>
+              <li>Встроенный доступ к моделям нейросетей</li>
+              <li>Работает сразу — свой API-ключ не нужен</li>
+              <li>Распознавание скриншотов и анализ вкладок</li>
+              <li>Приоритетная техническая поддержка</li>
+            </ul>
+            <button type="button" class="btn-primary plan-cta open-order-btn" data-plan="ULTRA">Оформить ULTRA</button>
+          </article>
+        </div>
+
+        <div class="pricing-note">
+          <span>
+            Лицензионный ключ выдаётся в электронном виде сразу после подтверждения оплаты и активируется в личном кабинете приложения HolyWeb.
+          </span>
+          <div class="pay-badges" aria-label="Способы оплаты">
+            <span class="pay-badge">Robokassa</span>
+            <span class="pay-badge">МИР</span>
+            <span class="pay-badge">Visa / Mastercard</span>
+            <span class="pay-badge">СБП</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Поддержка и условия</div>
+          <h2>Помощь пользователям и порядок оплаты</h2>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card">
+            <h3>Служба поддержки</h3>
+            <p>По вопросам установки, активации подписки, оплаты и работы приложения пишите на почту:</p>
+            <p><a href="mailto:tgprem665@gmail.com">tgprem665@gmail.com</a></p>
+            <p>Время ответа: ежедневно, обычно в течение 2–24 часов.</p>
+          </div>
+          <div class="support-card">
+            <h3>Оплата и получение доступа</h3>
+            <p>Оплата лицензии производится онлайн банковскими картами (МИР, Visa, Mastercard) и через СБП с помощью платёжного сервиса Robokassa.</p>
+            <p>После оплаты ключ/доступ предоставляется в электронном виде в течение 5 минут на указанный email.</p>
+          </div>
+          <div class="support-card">
+            <h3>Возврат и документы</h3>
+            <p>Возврат возможен в течение 14 календарных дней при неактивированном лицензионном ключе или подтверждённой технической неисправности ПО.</p>
+            <p>
+              <a href="./offer.html">Публичная оферта</a> ·
+              <a href="./privacy.html">Политика конфиденциальности</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Частые вопросы</div>
+          <h2>Коротко о главном</h2>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-card">
+            <h3>Какие сервисы можно добавить?</h3>
+            <p>Telegram, YouTube, Shorts, SoundCloud, VK, Почту, Google и любые собственные сайты по URL.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Нужен ли свой API-ключ для нейросети?</h3>
+            <p>Нет — на тарифе <b>ULTRA</b> встроенный доступ к моделям нейросетей уже включён в подписку и работает сразу после активации.</p>
+          </div>
+          <div class="faq-card">
+            <h3>Как активировать подписку после оплаты?</h3>
+            <p>Откройте профиль в приложении HolyWeb и введите полученный ключ активации — статус подписки обновится мгновенно.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Готовы попробовать HolyWeb?</h2>
+            <p>Прямая загрузка последней версии установщика для Windows 10/11 (x64). Остальные обновления придут автоматически.</p>
+          </div>
+          <a
+            href="https://api.holly-web.online/download/latest"
+            class="btn-primary"
+          >
+            Скачать HolyWeb Setup v0.2.1
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>HolyWeb · Windows Desktop Hub</span>
+        <div class="footer-links">
+          <a href="#features">Возможности</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#support">Поддержка</a>
+          <a href="./offer.html">Публичная оферта</a>
+          <a href="./privacy.html">Политика конфиденциальности</a>
+          <a href="#faq">Вопросы</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>Самозанятый (плательщик НПД): Зубов Святослав Ильич · ИНН 325507981390</span>
+        <span>Поддержка: <a href="mailto:tgprem665@gmail.com" style="color: var(--text-sec); text-decoration: none;">tgprem665@gmail.com</a> · Оплата через Robokassa</span>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="order-modal" id="orderModal" hidden>
+    <div class="order-card" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="order-head">
+        <h3 id="orderTitle">Оформление подписки</h3>
+        <button type="button" class="order-close" id="orderClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="order-summary" id="orderSummary">Тариф PRO · 149 ₽ за 1 месяц</div>
+      <form id="orderForm">
+        <input class="order-input" id="orderEmail" type="email" required placeholder="Ваш email для чека и ключа активации" />
+        <p class="order-hint">
+          Нажимая «Перейти к оплате», вы соглашаетесь с условиями
+          <a href="./offer.html" target="_blank">Публичной оферты</a> и
+          <a href="./privacy.html" target="_blank">Политики конфиденциальности</a>.
+          Оплата производится через Robokassa (МИР, Visa, Mastercard, СБП).
+        </p>
+        <button type="submit" class="btn-primary plan-cta">Перейти к оплате</button>
+        <div class="order-status" id="orderStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const API_BASE = 'https://api.holly-web.online';
+      const selected = {
+        PRO: { periodId: 'pro_1m', price: '149 ₽', label: 'за 1 месяц' },
+        ULTRA: { periodId: 'ultra_1m', price: '249 ₽', label: 'за 1 месяц' },
+      };
+
+      document.querySelectorAll('.period-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const plan = btn.dataset.plan;
+          const periodId = btn.dataset.periodId;
+          const price = btn.dataset.price;
+          const label = btn.dataset.label;
+          selected[plan] = { periodId: periodId, price: price, label: label };
+          document.querySelectorAll('.period-pill[data-plan="' + plan + '"]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          const pEl = document.getElementById('price-' + plan);
+          const lEl = document.getElementById('period-' + plan);
+          if (pEl) pEl.textContent = price;
+          if (lEl) lEl.textContent = label;
+        });
+      });
+
+      const modal = document.getElementById('orderModal');
+      const summary = document.getElementById('orderSummary');
+      const status = document.getElementById('orderStatus');
+      const closeBtn = document.getElementById('orderClose');
+      const form = document.getElementById('orderForm');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      let activePlan = 'PRO';
+
+      document.querySelectorAll('.open-order-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePlan = btn.dataset.plan || 'PRO';
+          const info = selected[activePlan] || selected.PRO;
+          summary.textContent = 'Тариф HolyWeb ' + activePlan + ' · ' + info.price + ' (' + info.label + ')';
+          status.textContent = '';
+          modal.hidden = false;
+        });
+      });
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = document.getElementById('orderEmail').value.trim();
+        const info = selected[activePlan] || selected.PRO;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Создаём счёт...';
+        status.textContent = '';
+        try {
+          const res = await fetch(API_BASE + '/robokassa/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ periodId: info.periodId, email: email }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.paymentUrl) {
+            throw new Error(data.error || 'Не удалось создать платёж');
+          }
+          status.textContent = 'Перенаправляем на защищённую страницу оплаты Robokassa...';
+          window.location.href = data.paymentUrl;
+        } catch (err) {
+          status.textContent = 'Ошибка: ' + (err.message || 'попробуйте чуть позже');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Перейти к оплате';
+        }
+      });
+
+      const q = new URLSearchParams(window.location.search);
+      const payState = q.get('payment');
+      if (payState === 'success' || payState === 'fail') {
+        const banner = document.createElement('div');
+        banner.style.cssText =
+          'position:fixed;bottom:20px;right:20px;z-index:100;max-width:400px;padding:16px 20px;border-radius:16px;border:1px solid ' +
+          (payState === 'success' ? 'rgba(74,222,128,0.4)' : 'rgba(251,113,133,0.4)') +
+          ';background:#0d0e12;color:#f5f3ef;box-shadow:0 20px 60px rgba(0,0,0,0.65);font-size:13.5px;line-height:1.5';
+        banner.innerHTML =
+          payState === 'success'
+            ? '<b style="color:#4ade80">Оплата успешно прошла!</b><br>Ключ активации отправлен на указанную почту (проверьте также папку «Спам»). Активируйте его в профиле приложения HolyWeb.'
+            : '<b style="color:#fb7185">Оплата отменена или не завершена.</b><br>Если возникли вопросы — напишите на tgprem665@gmail.com.';
+        document.body.appendChild(banner);
+        setTimeout(function () {
+          banner.remove();
+        }, 12000);
+      }
+    })();
+  </script>
+</body>
+</html>
